@@ -61,6 +61,8 @@ DEVICE_PROFILE_SCHEMA = vol.Schema(
                         vol.Required("command_on"): str,
                         vol.Required("command_off"): str,
                         vol.Required("state_key"): str,
+                        vol.Optional("on_value"): int,
+                        vol.Optional("off_value"): int,
                         vol.Optional("icon"): vol.Any(str, None),
                         vol.Optional("entity_category"): vol.Any(str, None),
                     }
@@ -531,6 +533,8 @@ DEVICE_PROFILES = {
                 "command_on": "tune set heating 1",
                 "command_off": "tune set heating 2",
                 "state_key": ATTR_ECO_MODE,
+                "on_value": 1,
+                "off_value": 2,
                 "icon": "mdi:sprout",
                 "entity_category": None,
             },

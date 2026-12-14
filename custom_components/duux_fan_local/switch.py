@@ -76,5 +76,7 @@ class DuuxSwitch(DuuxEntity, SwitchEntity):
     def _update_state(self, device_data: dict[str, Any]) -> None:
         """Update the entity's state from parsed MQTT data."""
         state_key = self._details["state_key"]
-        self._attr_is_on = device_data.get(state_key, 0) > 0
+        on_value = self._details.get("on_value", 1)
+        off_value = self._details.get("off_value", 0)
+        self._attr_is_on = device_data.get(state_key, off_value) == on_value
         self.async_write_ha_state()
