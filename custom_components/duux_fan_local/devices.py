@@ -14,6 +14,7 @@ ATTR_POWER = "power"
 ATTR_SPEED = "speed"
 ATTR_MODE = "mode"
 ATTR_TIMER = "timer"
+ATTR_ECO_MODE = "eco"
 ATTR_NIGHT_MODE = "night"
 ATTR_CHILD_LOCK = "lock"
 ATTR_BATLVL = "batlvl"
@@ -513,6 +514,68 @@ DEVICE_PROFILES = {
                 "icon": "mdi:cup-water",
             },
         },
+    },
+    "edge_1000": {
+        "name": "Duux Edge 1000",
+        "climate": {
+            "power_key": ATTR_POWER,
+            "target_temperature_key": ATTR_SETPOINT,
+            "current_temperature_key": ATTR_TEMPERATURE,
+            "min_temp": 5,
+            "max_temp": 36,
+            "temp_step": 1,
+        },
+        "switches": {
+            "eco": {
+                "name": "Eco",
+                "command_on": "tune set eco 1",
+                "command_off": "tune set eco 0",
+                "state_key": ATTR_ECO_MODE,
+                "icon": "mdi:sprout",
+                "entity_category": None,
+            },
+            "night_mode": {
+                "name": "Night Mode",
+                "command_on": "tune set night 1",
+                "command_off": "tune set night 0",
+                "state_key": ATTR_NIGHT_MODE,
+                "icon": "mdi:weather-night",
+                "entity_category": None,
+            },
+            "child_lock": {
+                "name": "Child Lock",
+                "command_on": "tune set lock 1",
+                "command_off": "tune set lock 0",
+                "state_key": ATTR_CHILD_LOCK,
+                "icon": "mdi:lock",
+                "entity_category": None,
+            },
+        },
+        "sensors": {
+            "timer_remaining": {
+                "name": "Timer Remaining",
+                "state_key": ATTR_TIMER_REMAINING,
+                "device_class": "duration",
+                "state_class": None,
+                "unit": "min",
+                "icon": "mdi:timer-sand",
+                "multiplier": 1,
+            },
+        },
+        "numbers": {
+            "timer": {
+                "name": "Timer",
+                "command_topic": "tune set timer",
+                "state_key": ATTR_TIMER,
+                "min": 0.0,
+                "max": 24.0,
+                "step": 1.0,
+                "unit": "h",
+                "icon": "mdi:timer-outline",
+            },
+        },
+        "select": {},
+        "binary_sensors": {},
     },
     "edge_2000": {
         "name": "Duux Edge 2000",
