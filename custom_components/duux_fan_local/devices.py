@@ -14,7 +14,7 @@ ATTR_POWER = "power"
 ATTR_SPEED = "speed"
 ATTR_MODE = "mode"
 ATTR_TIMER = "timer"
-ATTR_ECO_MODE = "eco"
+ATTR_ECO_MODE = "heatin"
 ATTR_NIGHT_MODE = "night"
 ATTR_CHILD_LOCK = "lock"
 ATTR_BATLVL = "batlvl"
@@ -528,8 +528,8 @@ DEVICE_PROFILES = {
         "switches": {
             "eco": {
                 "name": "Eco",
-                "command_on": "tune set eco 1",
-                "command_off": "tune set eco 0",
+                "command_on": "tune set heating 1",
+                "command_off": "tune set heating 2",
                 "state_key": ATTR_ECO_MODE,
                 "icon": "mdi:sprout",
                 "entity_category": None,
