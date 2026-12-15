@@ -39,6 +39,7 @@ ATTR_ERROR = "err"
 # Heater attributes
 ATTR_TEMPERATURE = "temp"
 ATTR_TIMER_REMAINING = "timRm"
+ATTR_STATUS = "status"
 
 # Schema validation for device profiles
 # This ensures any new models added in the future strictly adhere to the expected format.
@@ -579,7 +580,15 @@ DEVICE_PROFILES = {
             },
         },
         "select": {},
-        "binary_sensors": {},
+        "binary_sensors": {
+            "heating": {
+                "name": "Heating",
+                "state_key": ATTR_STATUS,
+                "on_value": 0,
+                "device_class": "heat",
+                "icon": "mdi:fire",
+            },
+        },
     },
     "edge_2000": {
         "name": "Duux Edge 2000",
