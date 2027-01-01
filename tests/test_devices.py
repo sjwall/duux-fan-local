@@ -33,3 +33,11 @@ def test_invalid_profile_raises_error():
 
     with pytest.raises(vol.Invalid):
         DEVICE_PROFILE_SCHEMA(invalid_profile_2)
+
+
+def test_edge_2000_exposes_eco_switch_like_edge_1000():
+    """Test Edge 2000 exposes the same Eco switch config as Edge 1000."""
+    eco_1000 = DEVICE_PROFILES["edge_1000"]["switches"]["eco"]
+    eco_2000 = DEVICE_PROFILES["edge_2000"]["switches"]["eco"]
+
+    assert eco_2000 == eco_1000

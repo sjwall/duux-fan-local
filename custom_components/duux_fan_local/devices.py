@@ -601,6 +601,16 @@ DEVICE_PROFILES = {
             "temp_step": 1,
         },
         "switches": {
+            "eco": {
+                "name": "Eco",
+                "command_on": "tune set heating 1",
+                "command_off": "tune set heating 2",
+                "state_key": ATTR_ECO_MODE,
+                "on_value": 1,
+                "off_value": 2,
+                "icon": "mdi:sprout",
+                "entity_category": None,
+            },
             "night_mode": {
                 "name": "Night Mode",
                 "command_on": "tune set night 1",
